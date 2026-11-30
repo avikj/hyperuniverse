@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Avik Jain / Hyperactive Labs, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+name: HYPERUNIVERSE Verification & Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Apache-2.0 License & Zero Postulates
+        run: |
+          grep -q "Apache License" LICENSE
+          grep -q "Version 2.0, January 2004" LICENSE
+          grep -q "SPDX-License-Identifier: Apache-2.0" kernel/universe.hypercubical
+          grep -q "SPDX-License-Identifier: Apache-2.0" web/index.html
+          ! grep -En "^[[:space:]]*postulate[[:space:]]" kernel/universe.hypercubical
+          test "$(grep -c '= refl$' kernel/universe.hypercubical)" -eq 12
+      - name: Verify WebGL2 + WebXR Runtime Syntax
+        run: |
+          python3 -c "
+          import pathlib, re
+          html = pathlib.Path('web/index.html').read_text()
+          assert 'immersive-vr' in html
+          assert '#version 300 es' in html
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          assert len(scripts) == 1
+          pathlib.Path('/tmp/hu_runtime.js').write_text(scripts[0])
+          "
+          node --check /tmp/hu_runtime.js
+      - name: Upload Pages Artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
