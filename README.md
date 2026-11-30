@@ -1,5 +1,7 @@
 # HYPERUNIVERSE — Free Open-Source VR-Native Open Universe
 
+[![CI & Pages](https://github.com/avikj/hyperuniverse/actions/workflows/ci.yml/badge.svg)](https://github.com/avikj/hyperuniverse/actions/workflows/ci.yml) · **[Launch Live WebXR / WebGL2 Universe (`https://avikj.github.io/hyperuniverse/`)](https://avikj.github.io/hyperuniverse/)**
+
 **License:** `Apache-2.0` · **Price:** `$0` Free Forever · **Creator Tax:** `0%` (`0 bps`) · **Target:** `90–120 Hz` Stereo `WebXR` / `OpenXR` + Universal Desktop/Mobile `WebGL2`
 
 > **Why `HYPERUNIVERSE` Exists:** On November 19, 2026, *Grand Theft Auto VI* launched exclusively on consoles at `$70–$100`, weighing **212 GB**, locked to a **30 FPS (`33.33 ms`)** CPU ceiling even on PS5 Pro, with **zero PC launch**, **zero native VR support**, and a closed central creator store.
@@ -10,11 +12,13 @@
 
 ## Quick Start (Zero Dependencies)
 
+- **Instant Browser / VR Headset (`HTTPS` Secure Context for `WebXR`):** Open **[https://avikj.github.io/hyperuniverse/](https://avikj.github.io/hyperuniverse/)** directly in Quest Browser, VisionOS Safari, SteamVR/Desktop Chrome, or Firefox.
+
 ```bash
-# Launch local WebXR / WebGL2 server on port 8888:
+# Or run locally on port 8888:
 make serve
 
-# Cold-verify all 12 machine-checked refl proofs in kernel/universe.hypercubical:
+# Cold-verify all 14 machine-checked refl proofs in kernel/universe.hypercubical:
 make verify
 ```
 
